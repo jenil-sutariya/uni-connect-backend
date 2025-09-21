@@ -64,15 +64,6 @@ app.use("/api/posts", postRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/announcements", announcementRoutes);
 
-// http://localhost:5000 => backend,frontend
-
-if (process.env.NODE_ENV === "production") {
-	app.use(express.static(path.join(__dirname, "/frontend/dist")));
-
-	// react app
-	app.get("*", (req, res) => {
-		res.sendFile(path.resolve(__dirname, "frontend", "dist", "index.html"));
-	});
-}
+// API-only backend - no frontend serving needed
 
 server.listen(PORT, () => console.log(`Server started at http://localhost:${PORT}`));
