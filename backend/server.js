@@ -37,9 +37,13 @@ cloudinary.config({
 });
 
 // Middlewares
+const configuredOrigins =
+	process.env.CORS_ORIGINS?.split(",").map((origin) => origin.trim()).filter(Boolean) || [];
 const corsOptions = {
 	origin: process.env.NODE_ENV === "production" 
-		? process.env.CORS_ORIGINS?.split(',') || ["https://your-frontend-domain.com"]
+		? configuredOrigins.length
+			? configuredOrigins
+			: true
 		: ["http://localhost:5173", "http://localhost:5174"],
 	credentials: true,
 };
