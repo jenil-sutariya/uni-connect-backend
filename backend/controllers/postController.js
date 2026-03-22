@@ -135,13 +135,14 @@ const replyToPost = async (req, res) => {
 
 		post.replies.push(reply);
 		await post.save();
+		const createdReply = post.replies[post.replies.length - 1];
 
 		// TODO: Send notifications to mentioned users
 		if (mentions && mentions.length > 0) {
 			console.log(`Mentioned users in post comment: ${mentions.join(', ')}`);
 		}
 
-		res.status(200).json(reply);
+		res.status(200).json(createdReply);
 	} catch (err) {
 		res.status(500).json({ error: err.message });
 	}

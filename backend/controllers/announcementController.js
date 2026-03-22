@@ -280,13 +280,14 @@ const replyToAnnouncement = async (req, res) => {
 		
 		announcement.replies.push(reply);
 		await announcement.save();
+		const createdReply = announcement.replies[announcement.replies.length - 1];
 
 		// TODO: Send notifications to mentioned users
 		if (mentions && mentions.length > 0) {
 			console.log(`Mentioned users in announcement comment: ${mentions.join(', ')}`);
 		}
 
-		res.status(200).json(reply);
+		res.status(200).json(createdReply);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 		console.log("Error in replyToAnnouncement: ", error.message);
